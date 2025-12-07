@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGHSS - Sistema de Gestão Hospitalar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h1>SGHSS</h1>
+                    <p>Sistema de Gestão Hospitalar e de Serviços de Saúde</p>
+                </div>
+                
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="userType">Tipo de Usuário</label>
+                        <select id="userType" name="userType" required>
+                            <option value="medico">
+                                <i class="fas fa-user-md"></i> Médico
+                            </option>
+                            <option value="enfermeiro">
+                                <i class="fas fa-user-nurse"></i> Enfermeiro
+                            </option>
+                            <option value="admin">
+                                <i class="fas fa-user-cog"></i> Administrador
+                            </option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="seu.email@hospital.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Entrar no Sistema</button>
+                    
+                    <button type="button" class="btn-link">Esqueceu sua senha?</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>SGHSS</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Dr. João Silva</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <p>Bem-vindo ao sistema de gestão hospitalar</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>156</h3>
+                        <p>Pacientes Ativos</p>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>23</h3>
+                        <p>Consultas Hoje</p>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>89%</h3>
+                        <p>Ocupação Leitos</p>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>5</h3>
+                        <p>Emergências</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+                <button class="action-card" onclick="showPatientForm()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Cadastrar Paciente</span>
+                </button>
+                
+                <button class="action-card" onclick="showPatientList()">
+                    <i class="fas fa-list"></i>
+                    <span>Lista de Pacientes</span>
+                </button>
+                
+                <button class="action-card">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Novo Agendamento</span>
+                </button>
+                
+                <button class="action-card">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Prontuários</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Formulário de Paciente -->
+    <div id="patientFormScreen" class="screen">
+        <header class="header">
+            <div class="header-left">
+                <button onclick="showDashboard()" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Cadastrar Paciente</h2>
+            </div>
+            <div class="header-right">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container">
+                <form class="patient-form" onsubmit="handlePatientSubmit(event)">
+                    <div class="form-section">
+                        <h3>Dados Pessoais</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Nome Completo</label>
+                                <input type="text" id="patientName" name="patientName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientCpf">CPF</label>
+                                <input type="text" id="patientCpf" name="patientCpf" placeholder="000.000.000-00" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientEmail">Email</label>
+                                <input type="email" id="patientEmail" name="patientEmail">
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Telefone</label>
+                                <input type="tel" id="patientPhone" name="patientPhone" placeholder="(11) 99999-9999" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientBirth">Data de Nascimento</label>
+                                <input type="date" id="patientBirth" name="patientBirth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender">Gênero</label>
+                                <select id="patientGender" name="patientGender" required>
+                                    <option value="">Selecione</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                    <option value="O">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Endereço</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientAddress">Endereço</label>
+                                <input type="text" id="patientAddress" name="patientAddress" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientCity">Cidade</label>
+                                <input type="text" id="patientCity" name="patientCity" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="showDashboard()" class="btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn-primary">Cadastrar Paciente</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lista de Pacientes -->
+    <div id="patientListScreen" class="screen">
+        <header class="header">
+            <div class="header-left">
+                <button onclick="showDashboard()" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Lista de Pacientes</h2>
+            </div>
+            <div class="header-right">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="list-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar pacientes..." onkeyup="searchPatients(this.value)">
+                </div>
+                <button onclick="showPatientForm()" class="btn-primary">
+                    <i class="fas fa-plus"></i> Novo Paciente
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="patients-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Telefone</th>
+                            <th>Idade</th>
+                            <th>Última Consulta</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsTableBody">
+                        <tr>
+                            <td>Maria Silva Santos</td>
+                            <td>123.456.789-00</td>
+                            <td>(11) 99999-1234</td>
+                            <td>45</td>
+                            <td>15/03/2024</td>
+                            <td>
+                                <button class="btn-action" title="Visualizar">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>João Pereira Lima</td>
+                            <td>987.654.321-00</td>
+                            <td>(11) 88888-5678</td>
+                            <td>32</td>
+                            <td>12/03/2024</td>
+                            <td>
+                                <button class="btn-action" title="Visualizar">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ana Costa Oliveira</td>
+                            <td>456.789.123-00</td>
+                            <td>(11) 77777-9101</td>
+                            <td>28</td>
+                            <td>10/03/2024</td>
+                            <td>
+                                <button class="btn-action" title="Visualizar">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
